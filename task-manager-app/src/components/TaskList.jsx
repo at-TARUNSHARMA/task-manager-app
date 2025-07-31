@@ -1,5 +1,5 @@
 import React, { memo, useCallback } from 'react';
-import { useTaskContext } from '../context/TaskContext';
+import { useTaskContext, TASK_PRIORITY } from '../context/TaskContext';
 
 /**
  * Individual TaskItem component
@@ -16,8 +16,55 @@ const TaskItem = memo(({ task, onToggle, onDelete }) => {
     }
   }, [task.id, onDelete]);
 
+  // Get priority icon and class
+  const getPriorityInfo = (priority) => {
+    switch (priority) {
+      case TASK_PRIORITY.HIGH:
+        return { icon: '🔴', class: 'high', label: 'High Priority' };
+      case TASK_PRIORITY.MEDIUM:
+        return { icon: '🟡', class: 'medium', label: 'Medium Priority' };
+      case TASK_PRIORITY.LOW:
+        return { icon: '🟢', class: 'low', label: 'Low Priority' };
+      default:
+        return { icon: '🟡', class: 'medium', label: 'Medium Priority' };
+    }
+  };
+
+  // Check if task is overdue
+  const isOverdue = () => {
+    if (!task.dueDate) return false;
+    const today = new Date().toISOString().split('T')[0];
+    return task.dueDate < today && task.status === 'pending';
+  };
+
+  // Format due date for display
+  const formatDueDate = (dateString) => {
+    if (!dateString) return null;
+    const date = new Date(dateString);
+    const today = new Date();
+    const tomorrow = new Date(today);
+    tomorrow.setDate(tomorrow.getDate() + 1);
+    
+    const dateStr = date.toISOString().split('T')[0];
+    const todayStr = today.toISOString().split('T')[0];
+    const tomorrowStr = tomorrow.toISOString().split('T')[0];
+    
+    if (dateStr === todayStr) return 'Today';
+    if (dateStr === tomorrowStr) return 'Tomorrow';
+    
+    return date.toLocaleDateString('en-US', { 
+      month: 'short', 
+      day: 'numeric', 
+      year: date.getFullYear() !== today.getFullYear() ? 'numeric' : undefined 
+    });
+  };
+
+  const priorityInfo = getPriorityInfo(task.priority);
+  const overdue = isOverdue();
+  const formattedDueDate = formatDueDate(task.dueDate);
+
   return (
-    <div className={`task-item ${task.status}`}>
+    <div className={`task-item ${task.status} ${overdue ? 'overdue' : ''} priority-${priorityInfo.class}`}>
       <div className="task-content">
         <label className="task-checkbox-label">
           <input
@@ -30,9 +77,33 @@ const TaskItem = memo(({ task, onToggle, onDelete }) => {
           <span className="checkbox-custom"></span>
         </label>
         
-        <span className={`task-text ${task.status}`}>
-          {task.text}
-        </span>
+        <div className="task-main">
+          <span className={`task-text ${task.status}`}>
+            {task.text}
+          </span>
+          
+          {(task.priority || task.dueDate) && (
+            <div className="task-meta">
+              {task.priority && (
+                <span 
+                  className={`priority-badge ${priorityInfo.class}`}
+                  title={priorityInfo.label}
+                >
+                  {priorityInfo.icon}
+                </span>
+              )}
+              
+              {task.dueDate && (
+                <span 
+                  className={`due-date ${overdue ? 'overdue' : ''}`}
+                  title={`Due: ${task.dueDate}`}
+                >
+                  📅 {formattedDueDate}
+                </span>
+              )}
+            </div>
+          )}
+        </div>
       </div>
       
       <div className="task-actions">

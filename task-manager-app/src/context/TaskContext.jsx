@@ -19,11 +19,20 @@ export const TASK_STATUS = {
   COMPLETED: 'completed'
 };
 
+// Priority constants
+export const TASK_PRIORITY = {
+  LOW: 'low',
+  MEDIUM: 'medium',
+  HIGH: 'high'
+};
+
 // Filter constants
 export const FILTER_TYPES = {
   ALL: 'all',
   COMPLETED: 'completed',
-  PENDING: 'pending'
+  PENDING: 'pending',
+  HIGH_PRIORITY: 'high_priority',
+  OVERDUE: 'overdue'
 };
 
 // TaskProvider component
@@ -38,13 +47,20 @@ export const TaskProvider = ({ children }) => {
   }, []);
 
   // Add a new task
-  const addTask = useCallback((text) => {
-    if (!text.trim()) return false; // Validation: don't add empty tasks
+  const addTask = useCallback((taskData) => {
+    // Handle both string and object inputs for backward compatibility
+    const text = typeof taskData === 'string' ? taskData : taskData.text;
+    const priority = typeof taskData === 'object' ? taskData.priority : TASK_PRIORITY.MEDIUM;
+    const dueDate = typeof taskData === 'object' ? taskData.dueDate : '';
+    
+    if (!text || !text.trim()) return false; // Validation: don't add empty tasks
     
     const newTask = {
       id: generateId(),
       text: text.trim(),
       status: TASK_STATUS.PENDING,
+      priority: priority || TASK_PRIORITY.MEDIUM,
+      dueDate: dueDate || '',
       createdAt: new Date().toISOString()
     };
     
