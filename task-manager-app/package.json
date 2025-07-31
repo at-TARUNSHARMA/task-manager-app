@@ -1,6 +1,7 @@
 {
   "name": "task-manager-app",
   "version": "0.1.0",
+  "description": "A modern task management app built with React featuring priority levels, due dates, and custom modals",
   "private": true,
   "dependencies": {
     "@testing-library/dom": "^10.4.1",
