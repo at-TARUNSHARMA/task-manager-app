@@ -1,5 +1,6 @@
 import React, { memo, useCallback } from 'react';
 import { useTaskContext } from '../context/TaskContext';
+import { useModalContext } from '../context/ModalProvider';
 
 /**
  * FilterButtons component for filtering tasks
@@ -7,6 +8,7 @@ import { useTaskContext } from '../context/TaskContext';
  */
 const FilterButtons = memo(() => {
   const { filter, setFilter, taskStats, clearCompleted, FILTER_TYPES } = useTaskContext();
+  const { confirm } = useModalContext();
 
   // Memoized filter change handler
   const handleFilterChange = useCallback((newFilter) => {
@@ -14,11 +16,27 @@ const FilterButtons = memo(() => {
   }, [setFilter]);
 
   // Memoized clear completed handler
-  const handleClearCompleted = useCallback(() => {
-    if (window.confirm('Are you sure you want to clear all completed tasks?')) {
+  const handleClearCompleted = useCallback(async () => {
+    const confirmed = await confirm({
+      title: 'Clear Completed Tasks',
+      content: (
+        <div>
+          <p>Are you sure you want to clear all completed tasks?</p>
+          <div className="stats-preview">
+            <strong>{taskStats.completed} completed {taskStats.completed === 1 ? 'task' : 'tasks'} will be permanently deleted.</strong>
+          </div>
+          <p className="warning-text">This action cannot be undone.</p>
+        </div>
+      ),
+      type: 'warning',
+      confirmText: 'Clear All',
+      cancelText: 'Cancel'
+    });
+    
+    if (confirmed) {
       clearCompleted();
     }
-  }, [clearCompleted]);
+  }, [clearCompleted, confirm, taskStats.completed]);
 
   // Filter button configuration
   const filterButtons = [

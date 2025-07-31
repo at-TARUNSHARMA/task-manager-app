@@ -97,29 +97,94 @@ const TaskForm = memo(() => {
         {showAdvanced && (
           <div className="advanced-options">
             <div className="option-group">
-              <label htmlFor="priority-select">Priority:</label>
-              <select
-                id="priority-select"
-                value={priority}
-                onChange={(e) => setPriority(e.target.value)}
-                className="priority-select"
-              >
-                <option value={TASK_PRIORITY.LOW}>🟢 Low</option>
-                <option value={TASK_PRIORITY.MEDIUM}>🟡 Medium</option>
-                <option value={TASK_PRIORITY.HIGH}>🔴 High</option>
-              </select>
+              <label>Priority:</label>
+              <div className="priority-buttons">
+                <button
+                  type="button"
+                  onClick={() => setPriority(TASK_PRIORITY.LOW)}
+                  className={`priority-btn low ${priority === TASK_PRIORITY.LOW ? 'selected' : ''}`}
+                  title="Low Priority"
+                >
+                  🟢 Low
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setPriority(TASK_PRIORITY.MEDIUM)}
+                  className={`priority-btn medium ${priority === TASK_PRIORITY.MEDIUM ? 'selected' : ''}`}
+                  title="Medium Priority"
+                >
+                  🟡 Medium
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setPriority(TASK_PRIORITY.HIGH)}
+                  className={`priority-btn high ${priority === TASK_PRIORITY.HIGH ? 'selected' : ''}`}
+                  title="High Priority"
+                >
+                  🔴 High
+                </button>
+              </div>
             </div>
             
             <div className="option-group">
-              <label htmlFor="due-date">Due Date:</label>
-              <input
-                id="due-date"
-                type="date"
-                value={dueDate}
-                onChange={(e) => setDueDate(e.target.value)}
-                className="due-date-input"
-                min={new Date().toISOString().split('T')[0]}
-              />
+              <label>Due Date:</label>
+              <div className="date-buttons">
+                <button
+                  type="button"
+                  onClick={() => setDueDate(new Date().toISOString().split('T')[0])}
+                  className={`date-btn ${dueDate === new Date().toISOString().split('T')[0] ? 'selected' : ''}`}
+                >
+                  📅 Today
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    const tomorrow = new Date();
+                    tomorrow.setDate(tomorrow.getDate() + 1);
+                    setDueDate(tomorrow.toISOString().split('T')[0]);
+                  }}
+                  className={`date-btn ${(() => {
+                    const tomorrow = new Date();
+                    tomorrow.setDate(tomorrow.getDate() + 1);
+                    return dueDate === tomorrow.toISOString().split('T')[0] ? 'selected' : '';
+                  })()}`}
+                >
+                  🌅 Tomorrow
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    const nextWeek = new Date();
+                    nextWeek.setDate(nextWeek.getDate() + 7);
+                    setDueDate(nextWeek.toISOString().split('T')[0]);
+                  }}
+                  className={`date-btn ${(() => {
+                    const nextWeek = new Date();
+                    nextWeek.setDate(nextWeek.getDate() + 7);
+                    return dueDate === nextWeek.toISOString().split('T')[0] ? 'selected' : '';
+                  })()}`}
+                >
+                  📆 Next Week
+                </button>
+                <input
+                  type="date"
+                  value={dueDate}
+                  onChange={(e) => setDueDate(e.target.value)}
+                  className="custom-date-input"
+                  min={new Date().toISOString().split('T')[0]}
+                  title="Custom date"
+                />
+                {dueDate && (
+                  <button
+                    type="button"
+                    onClick={() => setDueDate('')}
+                    className="clear-date-btn"
+                    title="Clear due date"
+                  >
+                    ❌ Clear
+                  </button>
+                )}
+              </div>
             </div>
           </div>
         )}

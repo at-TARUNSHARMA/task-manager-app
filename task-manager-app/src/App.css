@@ -509,6 +509,212 @@ body {
   }
 }
 
+/* Modal Styles */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+
+.modal-container {
+  background: white;
+  border-radius: 12px;
+  width: 90%;
+  max-width: 500px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+  animation: fadeIn 0.3s ease;
+  display: flex;
+  flex-direction: column;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: scale(0.95); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+.modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.2rem;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+.modal-title {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-weight: 600;
+  font-size: 1.2rem;
+}
+
+.modal-icon {
+  font-size: 1.5rem;
+}
+
+.modal-close {
+  background: none;
+  border: none;
+  font-size: 1.5rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.modal-close:hover {
+  transform: rotate(90deg);
+  color: #ef4444;
+}
+
+.modal-body {
+  padding: 1.5rem;
+  font-size: 1rem;
+  color: #4B5563;
+}
+
+.modal-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.5rem;
+  padding: 1rem 1.5rem;
+  border-top: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+.modal-button {
+  padding: 0.8rem 1.5rem;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  border: none;
+}
+
+.modal-button.primary {
+  background: linear-gradient(135deg, #3b82f6 0%, #6366f1 100%);
+  color: white;
+}
+
+.modal-button.danger {
+  background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+  color: white;
+}
+
+.modal-button.warning {
+  background: linear-gradient(135deg, #facc15 0%, #f59e0b 100%);
+  color: #1F2937;
+}
+
+.modal-button.secondary {
+  background: #E5E7EB;
+  color: #1F2937;
+}
+
+.modal-button:hover {
+  transform: translateY(-2px);
+}
+
+.modal-button.danger:hover {
+  box-shadow: 0 0 10px rgba(239, 68, 68, 0.3);
+}
+
+.modal-button.warning:hover {
+  box-shadow: 0 0 10px rgba(250, 204, 21, 0.3);
+}
+
+.modal-button.primary:hover {
+  box-shadow: 0 0 10px rgba(59, 130, 246, 0.3);
+}
+
+.modal-button.secondary:hover {
+  background: #D1D5DB;
+}
+
+/* Priority Button Styles */
+.priority-btn {
+  padding: 0.7rem 1.2rem;
+  border: 2px solid transparent;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  background: transparent;
+}
+
+.priority-btn:hover {
+  transform: translateY(-2px);
+  background-color: rgba(31, 41, 55, 0.05);
+}
+
+.priority-btn.low {
+  color: #059669;
+}
+
+.priority-btn.medium {
+  color: #d97706;
+}
+
+.priority-btn.high {
+  color: #dc2626;
+}
+
+.selected.priority-btn {
+  border-color: currentColor;
+  background-color: rgba(31, 41, 55, 0.1);
+  transform: scale(1.05);
+}
+
+/* Date Button Styles */
+.date-btn {
+  padding: 0.5rem;
+  background: rgba(31, 41, 55, 0.05);
+  border-radius: 8px;
+  border: none;
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: #1F2937;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.date-btn:hover {
+  transform: translateY(-2px);
+  background: rgba(31, 41, 55, 0.1);
+}
+
+.clear-date-btn {
+  background: rgba(239, 68, 68, 0.1);
+  color: #dc2626;
+}
+
+.clear-date-btn:hover {
+  background: rgba(239, 68, 68, 0.2);
+}
+
+/* Custom Date Input */
+.custom-date-input {
+  padding: 0.5rem;
+  margin-left: 0.5rem;
+  border: 2px solid #E5E7EB;
+  border-radius: 8px;
+  background: white;
+  font-size: 0.9rem;
+  color: #1F2937;
+  transition: all 0.2s ease;
+}
+
+.custom-date-input:focus {
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15);
+}
+
 @media (max-width: 480px) {
   .app-main {
     padding: 1rem 0.5rem;

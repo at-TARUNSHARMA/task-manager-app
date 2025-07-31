@@ -1,20 +1,39 @@
 import React, { memo, useCallback } from 'react';
 import { useTaskContext, TASK_PRIORITY } from '../context/TaskContext';
+import { useModalContext } from '../context/ModalProvider';
 
 /**
  * Individual TaskItem component
  * Memoized to prevent unnecessary re-renders when other tasks change
  */
 const TaskItem = memo(({ task, onToggle, onDelete }) => {
+  const { confirm } = useModalContext();
+  
   const handleToggle = useCallback(() => {
     onToggle(task.id);
   }, [task.id, onToggle]);
 
-  const handleDelete = useCallback(() => {
-    if (window.confirm('Are you sure you want to delete this task?')) {
+  const handleDelete = useCallback(async () => {
+    const confirmed = await confirm({
+      title: 'Delete Task',
+      content: (
+        <div>
+          <p>Are you sure you want to delete this task?</p>
+          <div className="task-preview">
+            <strong>"{task.text}"</strong>
+          </div>
+          <p className="warning-text">This action cannot be undone.</p>
+        </div>
+      ),
+      type: 'danger',
+      confirmText: 'Delete',
+      cancelText: 'Cancel'
+    });
+    
+    if (confirmed) {
       onDelete(task.id);
     }
-  }, [task.id, onDelete]);
+  }, [task.id, task.text, onDelete, confirm]);
 
   // Get priority icon and class
   const getPriorityInfo = (priority) => {
